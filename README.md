@@ -51,10 +51,18 @@ ClipMaker tourne sur **Windows**, sur ton PC.
 
 ## 2. Faire des clips
 
+![Créer des clips](docs/5-creer.png)
+
 - Onglet **Créer** : dépose une vidéo ou colle un lien YouTube / Twitch.
 - Les clips arrivent dans **Bibliothèque**, avec une note sur 10. Ouvre un clip pour modifier le titre,
   les sous-titres, le cadrage, etc.
 - Le PC doit rester allumé pendant le traitement.
+
+![Bibliothèque](docs/6-bibliotheque.png)
+
+- Onglet **Publications** : le planning de tout ce qui est programmé, en liste ou en calendrier.
+
+![Publications](docs/8-publications.png)
 
 > Ne clippe que des vidéos dont tu as le droit de reprendre des extraits.
 
@@ -133,6 +141,8 @@ TikTok n'accepte une programmation qu'entre 15 minutes et 10 jours à l'avance.
 
 Ces plateformes demandent de créer sa propre « appli développeur » (gratuit, une seule fois).
 Les identifiants se collent dans **Réglages**, puis on clique **Connecter** dans l'onglet **Comptes**.
+
+![Comptes](docs/7-comptes.png)
 
 ### YouTube (Google)
 1. Sur https://console.cloud.google.com, crée un projet.
