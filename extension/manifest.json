@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "ClipMaker vers TikTok Studio",
+  "version": "2.11",
+  "description": "DÃ©pose le clip choisi dans ClipMaker dans TikTok Studio, avec sa lÃ©gende, sa date et sa visibilitÃ©. Tu valides toi-mÃªme.",
+  "host_permissions": ["http://127.0.0.1:8000/*", "http://localhost:8000/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.tiktok.com/*"],
+      "js": ["tiktok.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": ["http://127.0.0.1:8000/*", "http://localhost:8000/*"],
+      "js": ["clipmaker.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

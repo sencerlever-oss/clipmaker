@@ -1,0 +1,117 @@
+ClipMaker - version clipping seule - GUIDE D'UTILISATION
+=========================================================
+
+ClipMaker découpe une longue vidéo (fichier, lien YouTube ou Twitch) en clips verticaux.
+L'IA les note, puis ajoute titres et sous-titres. Tu peux ensuite les publier sur TikTok, YouTube et Instagram.
+Tout part de zéro : aucun compte, aucune clé et aucune vidéo ne sont fournis.
+
+
+1. INSTALLATION (une seule fois, sur Windows)
+---------------------------------------------
+a) Installer Python 3.11 ou plus récent : https://www.python.org/downloads/
+   IMPORTANT : pendant l'installation, cocher « Add Python to PATH ».
+b) Dézipper ce dossier où tu veux, par exemple dans Documents.
+   (Depuis GitHub : bouton vert « Code », puis « Download ZIP ».)
+   ffmpeg est installé par la commande ci-dessous (paquet imageio-ffmpeg). cloudflared, qui sert seulement à
+   l'accès à distance, se télécharge tout seul la première fois.
+c) Dans le dossier, faire clic droit dans un espace vide, puis « Ouvrir dans le Terminal ». Taper ensuite :
+      python -m venv .venv
+      .venv\Scripts\python -m pip install -r requirements.txt
+   (Compter quelques minutes.)
+d) Clé IA gratuite : aller sur https://aistudio.google.com/apikey et cliquer « Create API key ».
+   Ouvrir start.bat avec le Bloc-notes, remplacer COLLE_TA_CLE_GEMINI_ICI par la clé, puis enregistrer.
+   Pour vérifier la clé : double-cliquer verifier_cles.bat.
+e) Double-cliquer start.bat. Le site s'ouvre sur http://127.0.0.1:8000
+   Laisser la fenêtre noire ouverte : si tu la fermes, le site s'arrête.
+
+Facultatif, pour un démarrage avec Windows :
+Win+R, taper shell:startup, puis y mettre un raccourci vers demarrage.vbs (il lance le site sans fenêtre).
+
+
+2. FAIRE DES CLIPS
+------------------
+- Onglet « Créer » : déposer une vidéo ou coller un lien YouTube / Twitch.
+- Les clips arrivent dans « Bibliothèque », avec une note sur 10. Ouvre un clip pour modifier
+  le titre, les sous-titres, le cadrage, etc.
+- Le PC doit rester allumé pendant le traitement.
+
+CLIPPING AUTOMATIQUE PAR THÈME (onglet « Thème / IA »)
+- Choisis un thème : Espace / nature, Gaming, Humour, Podcasts, ou Thème libre.
+- Parle à l'IA (Gemini) en langage normal pour l'affiner, par exemple :
+  « je veux des clips sur les fonds marins », « prends surtout la chaîne X », « des titres plus courts »,
+  « pas de séries, des clips complets ». Elle modifie le profil affiché à droite : recherches YouTube,
+  chaînes préférées, mots-clés, style des titres, séries « Partie 1/2 »...
+  Tu peux aussi tout corriger à la main, puis cliquer « Enregistrer le profil ».
+- « Chercher des vidéos » montre les vidéos YouTube que ce thème trouverait (simple aperçu, rien n'est lancé).
+- Coche « Clipping auto allumé » : toutes les 30 min, ClipMaker prend les meilleures vidéos du thème, en fait
+  des clips et les programme (nombre de clips par jour réglable, 3 jours d'avance). Les clips partent sur les
+  comptes cochés par défaut ; sans compte connecté, ils restent dans la Bibliothèque.
+  En série, le numéro « PARTIE 1/2 » s'affiche sous les sous-titres et les parties sortent dans l'ordre.
+
+
+3. PUBLIER SUR TIKTOK (le plus simple, aucune appli développeur)
+----------------------------------------------------------------
+Ça passe par une extension qui remplit TikTok Studio à ta place.
+Navigateurs compatibles : Chrome, Opera, Opera GX, Edge, Brave et Vivaldi (pas Firefox ni Safari).
+ClipMaker ouvre TikTok Studio dans le premier installé, dans cet ordre :
+Chrome, Opera GX, Opera, Brave, Vivaldi, puis Edge.
+C'est dans CE navigateur qu'il faut installer l'extension et se connecter à TikTok.
+
+a) Installer l'extension (une seule fois) :
+   - Ouvrir la page des extensions :
+       Chrome : chrome://extensions          Edge : edge://extensions
+       Opera / Opera GX : opera://extensions    Brave : brave://extensions
+   - Activer le « Mode développeur » (en haut à droite).
+   - Cliquer « Charger l'extension non empaquetée » et choisir le dossier « extension » de ClipMaker.
+   - L'extension « ClipMaker » apparaît. Tu peux l'épingler.
+b) Dans ce même navigateur, aller sur https://www.tiktok.com et se connecter à son compte TikTok.
+c) Dans ClipMaker, ouvrir un clip. Dans « Sur le compte », choisir « Mon TikTok · (ton navigateur) »,
+   régler la date et l'heure, puis :
+   - « Envoyer dans TikTok Studio » : Chrome s'ouvre sur TikTok Studio, et l'extension dépose la vidéo,
+     colle la légende et règle la date. Tu vérifies, puis tu cliques toi-même sur Programmer.
+   - « Publier tout seul » : pareil, mais l'extension clique elle-même sur Programmer / Publier.
+d) TikTok n'accepte une programmation qu'entre 15 minutes et 10 jours à l'avance.
+
+Bon à savoir :
+- Le compte TikTok utilisé est celui qui est connecté dans ce navigateur.
+- Si tu installes Chrome plus tard, ClipMaker passera sur Chrome au prochain démarrage.
+  Il faudra alors y remettre l'extension.
+- Si TikTok change son site, l'extension peut ne plus trouver un bouton. Dans ce cas, finir à la main.
+
+
+4. YOUTUBE ET INSTAGRAM (facultatif, plus technique)
+----------------------------------------------------
+Ces plateformes demandent de créer sa propre « appli développeur ». C'est gratuit, et ça ne se fait qu'une fois.
+Les identifiants obtenus se collent dans l'onglet « Réglages » de ClipMaker.
+Ensuite, dans l'onglet « Comptes », cliquer « Connecter ».
+
+YouTube (Google) :
+  1. https://console.cloud.google.com : créer un projet.
+  2. « API et services », puis « Bibliothèque » : activer « YouTube Data API v3 ».
+  3. « Écran de consentement OAuth » : type Externe. S'ajouter en « utilisateur test ».
+     Ensuite, cliquer « Publier l'application », sinon la connexion expire tous les 7 jours.
+  4. « Identifiants », puis « Créer », puis « ID client OAuth » : type « Application Web ».
+     URI de redirection autorisée : http://127.0.0.1:8000/oauth/youtube/callback
+  5. Copier l'ID client et le Code secret dans Réglages > YouTube.
+  6. Comptes > Connecter YouTube. Sur l'écran « Google n'a pas validé cette application »,
+     cliquer « Paramètres avancés », puis « Continuer ».
+
+Instagram (Meta) - il faut un compte Instagram PRO (Créateur ou Entreprise) relié à une page Facebook :
+  1. https://developers.facebook.com : « Mes applications », puis « Créer une app » (type Entreprise).
+  2. Ajouter le produit « Connexion Facebook » / « Instagram ».
+  3. Copier l'App ID et la clé secrète dans Réglages > Meta.
+  4. Meta exige une adresse https pour le retour de connexion. Il faut donc un tunnel
+     (par exemple Tailscale Funnel ou ngrok). Mettre son adresse dans Réglages > « Adresse de ClipMaker ».
+  5. Comptes > Connecter Instagram.
+
+L'envoi TikTok par l'extension (partie 3) suffit pour commencer.
+YouTube et Instagram peuvent se faire plus tard.
+
+
+5. EN CAS DE PROBLÈME
+---------------------
+- Le site ne s'ouvre pas : vérifier que la fenêtre de start.bat est ouverte et ne montre pas d'erreur.
+- « Clé Gemini » refusée : relancer verifier_cles.bat, puis recréer une clé si besoin.
+- TikTok ne se remplit pas : vérifier que l'extension est activée (page des extensions)
+  et qu'on est bien connecté à TikTok dans ce navigateur. Recharger la page TikTok Studio.
+- Après une mise à jour de l'extension : page des extensions, puis la flèche « Recharger » sur ClipMaker.

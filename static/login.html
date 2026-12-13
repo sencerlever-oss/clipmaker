@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Connexion · ClipMaker</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--house:#1a0f12;--rail:#120a0c;--line:#3a2429;--ink:#f4efe6;--muted:#a8968f;--amber:#ffb547;--red:#ef6a5f;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--house);color:var(--ink);font:14px/1.45 "Inter Tight",system-ui,sans-serif}
+main{width:min(380px,100%);display:grid;gap:22px}
+.brand{font:900 34px/1 "Big Shoulders Display",sans-serif;letter-spacing:.03em}.brand b{color:var(--amber)}
+form{background:var(--rail);border:1px solid var(--line);border-radius:10px;padding:22px;display:grid;gap:14px}
+h1{margin:0;font:600 18px "Inter Tight"}p{margin:0;color:var(--muted);font-size:13px}
+label{display:grid;gap:6px;font-size:13px;color:#d2c5bd}
+input{background:var(--house);border:1px solid var(--line);border-radius:6px;padding:11px 12px;color:var(--ink);font:inherit;width:100%}
+input:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px #ffb5471f}
+button{background:var(--amber);color:#1a0f12;border:0;border-radius:6px;padding:11px;font:600 14px "Inter Tight";cursor:pointer}
+button:hover{background:#ffc366}button[disabled]{opacity:.5;cursor:wait}
+.err{color:var(--red);min-height:1.4em;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">CLIP<b>MAKER</b></div>
+  <form id="f">
+    <h1>Connexion</h1>
+    <p>Entre le mot de passe défini sur le PC de ClipMaker.</p>
+    <label>Mot de passe<input id="pw" type="password" autocomplete="current-password" autofocus required></label>
+    <div class="err" id="err" role="alert"></div>
+    <button id="go">Se connecter</button>
+  </form>
+</main>
+<script>
+document.getElementById("f").onsubmit = async e => {
+  e.preventDefault();
+  const b = document.getElementById("go"), err = document.getElementById("err");
+  b.disabled = true; err.textContent = "";
+  try {
+    const r = await fetch("/api/login", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({password: document.getElementById("pw").value})});
+    if (r.ok) { location.href = "/"; return; }
+    err.textContent = (await r.json()).detail || "Échec de la connexion.";
+  } catch { err.textContent = "Impossible de joindre ClipMaker. Le PC est-il allumé ?"; }
+  b.disabled = false;
+};
+</script>
+</body>
+</html>
